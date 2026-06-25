@@ -1,0 +1,600 @@
+<!DOCTYPE html> <!-- Avisa que es un HTML moderno (HTML5) -->
+<html lang="es"> <!--Avisa que el idioma es español-->
+
+<head>
+  <meta charset="UTF-8" /> <!-- Hace que acentos, "ñ" y caracteres especiales se vean-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Que la página se adapte a celu y compu-->
+  <title>Tejiendo cuidados: cadenas de cuidado</title> <!--Título que tendrá en la pestaña en internet-->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /*define estilo. Está en CSS*/
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /*asterisco = "afecta a absolutamente todo. Aquí limita los margenes en los navegadores*/
+    body {
+      font-family: "Montserrat", sans-serif;
+      /*Usa Open Sans. Si por alguna razón extraña no carga, usa la fuente de tipo sans-serif*/
+      font-optical-sizing: auto;
+      /* ajusta grosor y espaciado de las letras*/
+      font-style: normal;
+      font-variation-settings: "wdth" 100;
+
+      display: flex;
+      min-height: 100vh;
+      background: #FCFBF8;
+      /* color: fondo donde estará el contenido*/
+      color: #1a1a1a;
+    }
+
+
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 220px;
+      /* ancho del menú */
+      min-width: 220px;
+      background: #fbc43a;
+      /* color de fondo del menú */
+      border-right: 1px solid #f8f6f1;
+      padding: 1.5rem 0;
+      position: fixed;
+      /* fija el menú a ese lado */
+      top: 0;
+      left: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-title {
+      font-size: 25px;
+      font-weight: 700;
+      /* modifica grosor de la fuente */
+      text-align: center;
+      padding: 0 1.2rem 1.2rem;
+      border-bottom: 1px solid #f8f6f1;
+      /* color 1ra línea de separación*/
+      margin-bottom: 0.75rem;
+      color: #e50053;
+    }
+
+    .section-label {
+      /* estilo del texto de separación */
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #630235;
+      padding: 0.75rem 1.2rem 0.3rem;
+    }
+
+    .tab-btn {
+      /* Estilo base del botón sin bordes*/
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 1.2rem;
+      font-size: 13.5px;
+      color: #555;
+      /* color: letras de los botones*/
+      background: none;
+      border: none;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab-btn:hover {
+      background: #f16e22;
+      color: #1a1a1a;
+    }
+
+    /*cambio de estilo cuando el cursos está sobre el botón*/
+    .tab-btn.active {
+      /* color de la sección que se está viendo */
+      background: #fcfbf8;
+      /* color de la página visualizada gris tenue: f4f2ee*/
+      color: #e50053;
+      font-weight: 600;
+      border-left: 3px solid #e50053;
+    }
+
+    /* ── Main content ── */
+    .main {
+      margin-left: 220px;
+      /* le indica que respete el espacio del índice */
+      flex: 1;
+      padding: 2rem 2.5rem;
+      max-width: 1200px;
+      /* limite de espacio en la pantalla */
+    }
+
+    .view {
+      display: none;
+    }
+
+    /*esta y la siguiente línea, hace que solo se muestre la página seleccionada*/
+    .view.active {
+      display: block;
+    }
+
+    /* de aquí en adelante, se da estilo a imagenes y textos de las páginas */
+    .view h2 {
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .view .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    /* Separación automática para todos los párrafos de texto */
+    .columna-derecha p,
+    .texto-adicional p {
+      margin-bottom: 1.2rem;
+      /* Crea un espacio ideal de punto y aparte hacia abajo */
+    }
+
+    /* ── Imagen ── */
+    .viz-img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #f8f6f1;
+      background: #fff;
+      /* ¿color donde estará la imagen?*/
+    }
+
+    /* Si quieres poner varias imágenes en una sección */
+    .img-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      /* si se ponen 2 imágenes juntas, las acomoda en dos columnas */
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .img-grid img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid #f8f6f1;
+    }
+
+    /* Separador entre grupos del sidebar */
+    .sep {
+      height: 1px;
+      background: #f8f6f1;
+      margin: 0.75rem 1.2rem;
+    }
+
+    /* ── Layout en dos columnas ── */
+    .contenedor-layout.seccion-dos-columnas {
+      display: flex;
+      /*propiedad que permite ubicar cada cosa en dos columnas*/
+      gap: 2rem;
+      /* Espacio de separación entre la imagen y el texto */
+      align-items: flex-start;
+      /* Alinea los contenidos al tope superior */
+      margin-top: 1.5rem;
+    }
+
+    .columna-izquierda {
+      flex: 2;
+      /* Le da un poco más de peso visual a la imagen */
+    }
+
+    .columna-derecha {
+      flex: 1;
+      /* Se modifica el espacio que tendrá en la pantaba cada imagen por columna */
+      padding-right: 30px;
+      /* Crea un colchón invisible de 30 píxeles a la derecha */
+    }
+
+    /* ── Estilo de la Leyenda ── */
+    .leyenda-item {
+      display: flex;
+      align-items: center;
+      /* Alinea el cuadrito verticalmente con el texto */
+      gap: 12px;
+      /* Espacio entre el cuadrito y la descripción */
+      margin-bottom: 1.5rem;
+    }
+
+    .cuadrito-color {
+      width: 20px;
+      /* Ancho del recuadro */
+      height: 20px;
+      /* Alto del recuadro */
+      background-color: #065e84;
+      /* El color exacto que pediste */
+      border-radius: 4px;
+      /* Bordes ligeramente redondeados para que se vea sutil */
+      flex-shrink: 0;
+      /* Evita que el cuadrito se deforme si el texto es muy largo */
+    }
+
+    .leyenda-texto {
+      font-size: 13.5px;
+      font-weight: 600;
+      /* Un poco más marcado para resaltar que es leyenda */
+      color: #333333;
+      line-height: 1.4;
+      margin-top: 20px;
+      /* Empuja el texto 4 píxeles hacia abajo. Puedes subirlo a 6px o 8px si necesitas que baje más */
+    }
+
+    /* ── Texto descriptivo adicional ── */
+    .texto-adicional p {
+      font-size: 14px;
+      color: #555555;
+      line-height: 1.6;
+      /* Más espacio entre líneas para que sea cómodo de leer */
+    }
+
+    /* ── Adaptación para pantallas pequeñas o ventanas minimizadas ── */
+    @media (max-width: 768px) {
+
+      /* interruptor inteligente que ajusta contenido a la pantalla*/
+      .contenedor-layout.seccion-dos-columnas {
+        /* Cambia esta línea para que solo afecte cuando sea de dos columnas */
+        flex-direction: column;
+        /* Cambia de filas a columnas (una cosa abajo de la otra) */
+        gap: 1.5rem;
+        /* Reduce un poco el espacio entre bloques */
+      }
+
+      .columna-izquierda,
+      .columna-derecha {
+        flex: none;
+        /* Rompe la proporción anterior */
+        width: 100%;
+        /* Hace que ambos bloques ocupen todo el ancho disponible de la pantalla */
+      }
+
+      .viz-img {
+        max-width: 500px;
+        /* Evita que la imagen se haga gigante en pantallas medianas */
+        margin: 0 auto;
+        /* Centra la imagen si queda espacio a los lados */
+        display: block;
+      }
+    }
+
+    /* Separación física entre bloques de contenido para obligar al scroll */
+    .margin-superior-bloque {
+      margin-top: 4rem;
+      border-top: 1px solid #eeeeee;
+      padding-top: 3rem;
+    }
+
+    /* Contenedor exclusivo para el gráfico de pantalla completa */
+    .contenedor-ancho-completo {
+      margin-top: 5rem;
+      margin-bottom: 4rem;
+      border-top: 1px solid #eeeeee;
+      padding-top: 3rem;
+      width: 100%;
+    }
+
+    .marco-grafico-grande {
+      margin-top: 2rem;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    .grafico-total {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .columna-izquierda-invertida {
+      flex: 2;
+      padding-right: 30px;
+    }
+
+    .columna-derecha-invertida {
+      flex: 1;
+    }
+  </style>
+</head>
+
+<body> <!-- Aquí se cierra la configuración inicial en style head. Deja de ser CSS-->
+
+  <!-- De aquí en adelante, no hay estilos. Es el esqueleto de la página en html-->
+
+  <!-- ══ SIDEBAR ══ -->
+  <nav class="sidebar"> <!-- "nav" avisa que todo lo que está adentro, son enlaces de navegación-->
+    <div class="sidebar-title">Tejiendo Cuidados</div> <!-- crea título principal-->
+
+    <div class="section-label">Cadenas Globales de Cuidado</div> <!-- subtítulo para agrupar botones-->
+    <button class="tab-btn active" onclick="show('poblacion')">👤 ¿Quiénes migran?</button>
+    <!-- distribución sociodemográfica y principales datos. Y "active, es que al ingresar este boton estará desplegado"-->
+    <button class="tab-btn" onclick="show('rutas')">✈️ ¿Hacia dónde migran?</button>
+    <!-- cada una de estas líneas crea botones interactivos del menú-->
+    <button class="tab-btn" onclick="show('trabajo')">🛠️ ¿En qué trabajan?</button>
+    <button class="tab-btn" onclick="show('cuidado')">🙌 ¿Quiénes cuidan?</button>
+
+    <div class="sep"></div> <!-- línea divisoria de temas-->
+
+    <div class="section-label">¿Por qué se migra? </div>
+    <button class="tab-btn" onclick="show('Análisis')">📊 Análisis de variables </button>
+    <button class="tab-btn" onclick="show('Variable 1')">xxx </button>
+    <button class="tab-btn" onclick="show('Variable 2')">xxx </button>
+    <button class="tab-btn" onclick="show('Variable 3')">xxx </button>
+    <button class="tab-btn" onclick="show('Reflexiones')">xxx </button>
+  </nav>
+
+  <!-- ══ CONTENIDO: donde aparece la información y gráficas ══ -->
+  <main class="main">
+
+    <!-- 1. Pestaña 1: Descripción de la población -->
+    <div class="view active" id="view-poblacion">
+      <!-- contenedor de todo lo de la 1ra sección. Id: sirve para cuando se mencione "show(población, busque el contenedor para mostrarlo-->
+      <h2>¿Quiénes han migrado?</h2> <!-- título de la sección. Aparece en letras grandes-->
+      <p class="subtitle" style="margin-top: 15px;">
+        Es esta gráfica encuentras cómo se distribuye la población rural de Cali, por género y por rangos de edad. 
+        Además, en la barra azul se resalta el rango de edad en el que se concentran los hombres y las mujeres 
+        que indicaron en la encuesta haber migrado para trabajar. 
+      <br><br>
+      <strong>Aclaración:</strong> Estos datos provienen de personas que migraron y regresaron, es decir,
+      dan cuenta de dinámicas migratorias de estancias cortas en lugar de residencias más largas o permanentes.
+      </p>
+       <!-- subtítulo: tipo de fuente más suave para el contenido-->
+      <!-- REEMPLAZA el src con la ruta de tu imagen -->
+      <div class="contenedor-layout seccion-dos-columnas">
+
+        <div class="columna-izquierda">
+          <img class="viz-img" src="distribución población rural.png" alt="poblacion"
+            style="width: 100%; margin-top: 0px;" /> <!--pone una imagen en el contenido -->
+        </div>
+
+        <div class="columna-derecha">
+
+          <div class="leyenda-item">
+            <span class="cuadrito-color"></span>
+            <!--se crea cuadro con dimensiones de largo y ancho y se da el color #065e84-->
+            <p class="leyenda-texto">
+              Edad de quienes han migrado
+            </p>
+          </div>
+
+          <div class="texto-adicional">
+            <p>
+              Los <strong>hombres</strong> que migraron por motivos laborales <strong>tienen en promedio 46 años</strong>, 
+              con edades que van de los 40 a los 62 años. Y al momento de viajar la mayoría tenía 42 años. <br>
+            </p>
+
+            <p>
+              En el caso de las <strong>mujeres, en promedio tienen 36 años</strong>, sus edades van de los 22 a los 50 años.
+              La mayoría de ellas, viajó a los 32 años.
+            </p>              
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pestaña 2. Destinos migratorios -->
+    <div class="view" id="view-rutas">
+      <!-- aquí ya no dice view active, solo view, porque están "apagadas" por defecto-->
+      <h3>¿Hacia dónde han migrado?</h3>
+      <p class="subtitle"> 
+        <br>
+        Aquí encuentras una caracterización de los destinos a los que la población rural -encuestada- 
+        ha migrado para trabajar, diferenciado por género.
+      </p>
+
+     <div class="contenedor-layout seccion-dos-columnas">
+      <div class="columna-izquierda">
+        <img class="viz-img" src="tipo de destino.png" alt="poblacion" style="width: 100%; margin-top: 20px;" />
+          <!--pone una imagen en el contenido -->
+        </div>
+        
+      <div class="columna-derecha">
+        <div class= "leyenda-texto">
+          <p><br>Hallazgos</p>
+        </div>
+
+        <div class="texto-adicional">
+          <p>
+            Los hombres migran más que las mujeres, especialmente a otros departamentos fuera del Valle del Cauca.
+            <br>
+          </p>
+          
+          <p>
+           Las mujeres migran en igual proporción a destinos internacionales que a destinos dentro del territorio
+           de Colombia.
+          </p>
+
+          <p>
+           Entre la población rural de Cali, las migraciones por motivos de trabajo ocurren mayoritariamente a
+           otras ciudades y municipios, fuera del Valle del Cauca.
+          </p>
+        </div>
+      </div>
+    </div>
+
+      <!-- FINprimer contenedor de dos columnas -->
+      
+      <!-- SEGUNDO CONTENEDOR (Los destinos más frecuentes) -->
+    <div class="contenedor-layout">
+      <h3>Los destinos más frecuentes</h3>
+      <p class="subtitle">
+        <br>
+        Este es el Top 5 de los destinos más comunes entre quienes indicaron haber migrado para trabajar,
+        diferenciado entre hombres y mujeres. 
+        <br>
+        Las ciudades al interior de Colombia se agruparon por departamentos para facilitar su análisis.      
+      </p>
+        
+      <div class="contenedor-layout seccion-dos-columnas">
+        <div class="columna-izquierda">
+          <img class="viz-img" src="top5.png" alt="Top 5" style="width: 100%; margin-top: 20px;" />
+        </div>
+
+        <div class="columna-derecha">
+          <div class="leyenda-texto">
+            <p>Hallazgos</p>
+          </div>
+                  
+          <div class="texto-adicional">
+            <p>
+              Se priorizan destinos en los que se habla español, esto facilita los procesos
+              de adaptación, inserción laboral y construcción de redes de apoyo.
+            </p>
+
+            <p>
+              En la primera posición, está Cundinamarca y el nodo urbano que se conforma alrededor de Bogotá -la capital
+              del país-, este destino cuenta con una migración igual de hombres y mujeres.
+            </p>
+
+            <p>
+              Las migraciones internas a lugares del sur del país (Cauca y Nariño), tienen más presencia masculina.
+              A diferencia de destinos internacionales como Chile, donde hay un poco más de mujeres.
+            </p> 
+          </div>
+        </div>
+      </div>   
+   </div> 
+
+    <div class="contenedor-layout" style="margin-top: 40px;">
+      <h3>Rutas de la movilidad laboral </h3>
+        
+      <div class="texto-adicional">
+        <br>
+        <p>
+          Este mapa de conexiones permite visualizar los destinos migratorios de la población rural -encuestada-.
+          Ten en cuenta que el grosor de cada línea de ruta representa la frecuencia o cantidad de menciones a 
+          este destino: a líneas más gruesas, el destino es más popular entre las y los trabajadores.
+        </p>
+      </div>
+      
+      <iframe src="mapa_conexiones_cali.html" style="width: 100%; margin-top: 40px; height: 500px; border: none; background: white; border-radius: 10px;"></iframe>
+    </div>
+
+  </div>
+
+
+    <!-- 3. Trabajo -->
+      <div class="view" id="view-trabajo">
+      <h3>Cambiar de lugar, mantener el rol</h3>
+      <p class="subtitle">
+         A continuación, encuentras una clasificación de los tipos de trabajo realizados al migrar, por hombres y mujeres. 
+        Este gráfico se construyó a partir de una pregunta abierta que indagaba por el tipo de trabajo desempeñado al migrar, 
+        con esta información se definieron categorías para agrupar estas ocupaciones y finalmente, se les asignó un color para 
+        identificar trabajos socialmente feminizados como el trabajo doméstico y de cuidados (en color magenta); y trabajos socialmente 
+        masculinizados como la construcción (color azul).       
+      </p>
+      <img class="viz-img" src="tipo de trabajo.png" alt="trabajo" />
+      <p class="subtitle">
+        <br>
+        Se evidencia una profunda <strong>segregación ocupacional por género</strong>: tanto así, que a pesar de que las mujeres salen de 
+        su hogar al migrar, aún continúan vinculadas a la esfera doméstica a través de las labores que llevan a cabo. 
+        <br><br>
+        Los hombres también llevan a cabo tareas de organización, limpieza y mantenimiento, sin embargo, estos -con más frecuencia que las mujeres-
+        se refieren a estas tareas desde la categoría ambigua de "oficios varios", como una forma de desvincularse del trabajo doméstico. 
+        <br><br>
+        Si bien, la categoría "Ventas" se presenta tanto en hombres como mujeres, en las respuestas específicas que encuentra que 
+        las mujeres ocupan cargos más asistenciales como "vendedora" o "asesora de ventas" en el caso de los hombres aparecen opciones como
+        "mercadeo", "publicidad", "director comercial". Lo que da cuenta de una brecha de género en términos de profesionalización.
+      </p>
+   </div>
+
+    <!-- 4. Cuidado: cadenas globales de cuidado -->
+    <div class="view" id="view-cuidado">
+      <h3>¿Quién cuida cuando la geografía separa?</h3>
+      <p class="subtitle">
+       <br><br>
+        Este gráfico presenta las respuestas a una serie de preguntas que indagan por las cadenas globales de cuidado. En este caso, 
+        se refiere a la transferencia de tareas de cuidado que ocurre cuando una persona se desplaza a otro territorio -generalmente
+        a ejecer labores de cuidado-. 
+        <br><br>
+        Así pues, en el gráfico se presenta las respuestas a estas preguntas: 
+        <br><br>
+        1.	<strong>¿Al momento de viajar, usted tenía hijos menores de edad?</strong>: 
+        Quienes indicaron no tener hijos se representan en la proporción formada por la barra color blanco. 
+        Quienes indicaron sí tener hijos se representan en color amarillo los hombres y en color magenta las mujeres.
+        <br><br>
+        2.	<strong>¿Su hijo/a viajó con usted o los dejó al cuidado de alguien más?</strong> 
+        En la primera ramificación se encontrará la proporción de personas que indicaron viajar con su hijo/a, en la segunda ramificación 
+        están quienes les dejaron al cuidado de alguien más. 
+        <br><br>
+        3.	<strong> ¿Quíen fue la persona que cuidó a sus hijos/as?</strong>. En las ramificaciones de color más claro, se presentan las 
+        opciones: algún familiar, una mujer no familiar, un hombre no familiar. 
+      </p>
+      <img class="viz-img" src="sankey.png" alt="cuidado" style="width: 95%; display: block; margin: 0 auto;"/>
+
+      <div class="leyenda-texto">
+            <p>Hallazgos</p>
+          </div>
+
+      <div class="texto-adicional">
+      <p>
+      Al comparar el gráfico de los hombres (amarillo) con el de las mujeres (magenta), se encuentra qué:
+      <br>
+      ● Los hombres migran más que las mujeres.
+      <br>
+      ● Para los hombres es más común dejar hijos/as al cuidado de alguien más, que llevarles consigo. Y en la mayoría de casos, se quedan
+      con una persona familiar. 
+      <br>
+      ● En las mujeres está casi en igual proporción quienes llevan a sus hijos con ellas, que quienes les dejan al cuidado de alguien más.
+      Además, las mujeres cuentan con redes de apoyo más diversas a diferencia de los hombres, puedes además de dejar sus hijos/as al cuidado familiar
+      también cuentan con redes de cuidado de hombres y mujeres no familiares. 
+    </p> 
+
+    <div class="contenedor-layout" style="margin-top: 40px;">
+      <h3> ¿Qué familiar asume el cuidado de las y los menores de edad? </h3>
+        
+      <div class="texto-adicional">
+        <br>
+        <p>
+          Esta nube de palabras complementa el gráfico anterior, visibilizando cuáles son los roles familiares que asumen
+           con mayor frecuencia el cuidado de los y las menores de edad cuando su padre o madre migra. 
+        </p>
+      </div>
+
+      <img class="viz-img" src="nube.png" alt="cuidado" style="width: 80%; display: block; margin: 0 auto;"/>
+      <p class="subtitle"></p>
+      <p></p> Hallazgos</p>
+      <p class="texto-adicional"></p>
+      <p>
+      ¿Qué encontramos?
+      <br>
+      ●	En la mayoría de los casos, los/las menores quedan al cuidado la madre (cuando los hombres viajan).
+      <br>
+      ●	También quedan al cuidado del padre, pero en menor proporción.
+      <br>
+      ●	Los demás apoyos al cuidado son roles feminizados, como en el caso de la tía y la abuela.
+      </p>
+    </div>
+
+  </main>
+
+  <script>
+    function show(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('view-' + id).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+  </script>
+</body>
+
+</html>

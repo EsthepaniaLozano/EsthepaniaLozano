@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_eca79946a55d10f4e8d34abd5343355e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_eca79946a55d10f4e8d34abd5343355e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_eca79946a55d10f4e8d34abd5343355e = L.map(
+                "map_eca79946a55d10f4e8d34abd5343355e",
+                {
+                    center: [3.4516, -76.532],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 2,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_9f8e7229baa5d08a1520459d1b039eaa = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9f8e7229baa5d08a1520459d1b039eaa.addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var marker_365a6a3fb42218642553d6537d7924bb = L.marker(
+                [3.4516, -76.532],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var icon_af68297007a1e0c6a74528f05926171d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "map-marker",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a77201899b6513cb796336387546a12d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7b2ebd3b3f7fc52df0fab0b326eb045 = $(`<div id="html_a7b2ebd3b3f7fc52df0fab0b326eb045" style="width: 100.0%; height: 100.0%;">Cali (origen)</div>`)[0];
+                popup_a77201899b6513cb796336387546a12d.setContent(html_a7b2ebd3b3f7fc52df0fab0b326eb045);
+            
+        
+
+        marker_365a6a3fb42218642553d6537d7924bb.bindPopup(popup_a77201899b6513cb796336387546a12d)
+        ;
+
+        
+    
+    
+                marker_365a6a3fb42218642553d6537d7924bb.setIcon(icon_af68297007a1e0c6a74528f05926171d);
+            
+    
+            var poly_line_00b0395a8b0255e57a49b65978201c50 = L.polyline(
+                [[3.4516, -76.532], [-35.675147, -71.542969]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 14.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_00b0395a8b0255e57a49b65978201c50.bindTooltip(
+                `<div>
+                     Cali → Chile: 7 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb30c4a8aab86d97875554b504013887 = L.circleMarker(
+                [-35.675147, -71.542969],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_424a596b4c34a1990f18be11d8b2ff48 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7f77d52d921300b1634bda95ed6bebc8 = $(`<div id="html_7f77d52d921300b1634bda95ed6bebc8" style="width: 100.0%; height: 100.0%;">Chile: 7 n viajes</div>`)[0];
+                popup_424a596b4c34a1990f18be11d8b2ff48.setContent(html_7f77d52d921300b1634bda95ed6bebc8);
+            
+        
+
+        circle_marker_fb30c4a8aab86d97875554b504013887.bindPopup(popup_424a596b4c34a1990f18be11d8b2ff48)
+        ;
+
+        
+    
+    
+            circle_marker_fb30c4a8aab86d97875554b504013887.bindTooltip(
+                `<div>
+                     Chile
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_fc50180cd0afa2694b868bef98cd7740 = L.marker(
+                [-35.675147, -71.542969],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_37bcc5dd19acddb9a547a7ef935798b0 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eChile\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_fc50180cd0afa2694b868bef98cd7740.setIcon(div_icon_37bcc5dd19acddb9a547a7ef935798b0);
+            
+    
+            var poly_line_52aa04bd416acbe070c78e9372b2340f = L.polyline(
+                [[3.4516, -76.532], [40.463667, -3.74922]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 8.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_52aa04bd416acbe070c78e9372b2340f.bindTooltip(
+                `<div>
+                     Cali → España: 4 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4edc57fd330980c9e8fd8d3e910156ca = L.circleMarker(
+                [40.463667, -3.74922],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_b1e742a39afaf56a65a05b7bc5124f3d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7483aee44d5d84f0ca111e77a9d8da7 = $(`<div id="html_a7483aee44d5d84f0ca111e77a9d8da7" style="width: 100.0%; height: 100.0%;">España: 4 n viajes</div>`)[0];
+                popup_b1e742a39afaf56a65a05b7bc5124f3d.setContent(html_a7483aee44d5d84f0ca111e77a9d8da7);
+            
+        
+
+        circle_marker_4edc57fd330980c9e8fd8d3e910156ca.bindPopup(popup_b1e742a39afaf56a65a05b7bc5124f3d)
+        ;
+
+        
+    
+    
+            circle_marker_4edc57fd330980c9e8fd8d3e910156ca.bindTooltip(
+                `<div>
+                     España
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7aff11082d6e54249cb9aa8d7f93fbef = L.marker(
+                [40.463667, -3.74922],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_72c6551c3617d05434867ef185109d14 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eEspa\u00f1a\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_7aff11082d6e54249cb9aa8d7f93fbef.setIcon(div_icon_72c6551c3617d05434867ef185109d14);
+            
+    
+            var poly_line_4225688cec765b59f313ebbde0364b28 = L.polyline(
+                [[3.4516, -76.532], [-1.831239, -78.183406]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 8.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_4225688cec765b59f313ebbde0364b28.bindTooltip(
+                `<div>
+                     Cali → Ecuador: 4 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34c0353b52be9ed502cc1f371cdc2203 = L.circleMarker(
+                [-1.831239, -78.183406],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_57dca2c87b75cfa345775c5d2a00f56e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6eefbe2a86e98c21209578fa8e6be501 = $(`<div id="html_6eefbe2a86e98c21209578fa8e6be501" style="width: 100.0%; height: 100.0%;">Ecuador: 4 n viajes</div>`)[0];
+                popup_57dca2c87b75cfa345775c5d2a00f56e.setContent(html_6eefbe2a86e98c21209578fa8e6be501);
+            
+        
+
+        circle_marker_34c0353b52be9ed502cc1f371cdc2203.bindPopup(popup_57dca2c87b75cfa345775c5d2a00f56e)
+        ;
+
+        
+    
+    
+            circle_marker_34c0353b52be9ed502cc1f371cdc2203.bindTooltip(
+                `<div>
+                     Ecuador
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_8e48d4bc5c23d6cb6576f7865e3c71b3 = L.marker(
+                [-1.831239, -78.183406],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_c9b36eaeeda7d6ed63a50152e2c96cd7 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eEcuador\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_8e48d4bc5c23d6cb6576f7865e3c71b3.setIcon(div_icon_c9b36eaeeda7d6ed63a50152e2c96cd7);
+            
+    
+            var poly_line_2beaf3b49130668eaf0b6c77cb71fb02 = L.polyline(
+                [[3.4516, -76.532], [-9.189967, -75.015152]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 6.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_2beaf3b49130668eaf0b6c77cb71fb02.bindTooltip(
+                `<div>
+                     Cali → Perú: 3 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d006795d68a80398fef2ef49f786ed5d = L.circleMarker(
+                [-9.189967, -75.015152],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_39fab4d3b6ba0e25f684fd726ce22996 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_968abb21363f1e4e5cc22118edf26ffe = $(`<div id="html_968abb21363f1e4e5cc22118edf26ffe" style="width: 100.0%; height: 100.0%;">Perú: 3 n viajes</div>`)[0];
+                popup_39fab4d3b6ba0e25f684fd726ce22996.setContent(html_968abb21363f1e4e5cc22118edf26ffe);
+            
+        
+
+        circle_marker_d006795d68a80398fef2ef49f786ed5d.bindPopup(popup_39fab4d3b6ba0e25f684fd726ce22996)
+        ;
+
+        
+    
+    
+            circle_marker_d006795d68a80398fef2ef49f786ed5d.bindTooltip(
+                `<div>
+                     Perú
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_1212ef631ed81abd40899a996ad05ec9 = L.marker(
+                [-9.189967, -75.015152],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_b9503d36bbab63fdc00767477ef7f871 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003ePer\u00fa\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_1212ef631ed81abd40899a996ad05ec9.setIcon(div_icon_b9503d36bbab63fdc00767477ef7f871);
+            
+    
+            var poly_line_d5c52cd2782b3d78bd10a96a1e6fcec8 = L.polyline(
+                [[3.4516, -76.532], [6.42375, -66.58973]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 4.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_d5c52cd2782b3d78bd10a96a1e6fcec8.bindTooltip(
+                `<div>
+                     Cali → Venezuela: 2 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_111a9293f200fc87b108a9f2f266b52b = L.circleMarker(
+                [6.42375, -66.58973],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_b31d9b81e7f2d78e697a3de57321266b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_213d8dd01825f9e62bbe2738f349d696 = $(`<div id="html_213d8dd01825f9e62bbe2738f349d696" style="width: 100.0%; height: 100.0%;">Venezuela: 2 n viajes</div>`)[0];
+                popup_b31d9b81e7f2d78e697a3de57321266b.setContent(html_213d8dd01825f9e62bbe2738f349d696);
+            
+        
+
+        circle_marker_111a9293f200fc87b108a9f2f266b52b.bindPopup(popup_b31d9b81e7f2d78e697a3de57321266b)
+        ;
+
+        
+    
+    
+            circle_marker_111a9293f200fc87b108a9f2f266b52b.bindTooltip(
+                `<div>
+                     Venezuela
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5832e3fba0218a7c171ba4e57ddd8f90 = L.marker(
+                [6.42375, -66.58973],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_557f23d20bc5aa284e69d872d03538dc = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eVenezuela\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_5832e3fba0218a7c171ba4e57ddd8f90.setIcon(div_icon_557f23d20bc5aa284e69d872d03538dc);
+            
+    
+            var poly_line_91dfafeb540d84d6e6677bf4701cd7c0 = L.polyline(
+                [[3.4516, -76.532], [-14.235004, -51.92528]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 4.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_91dfafeb540d84d6e6677bf4701cd7c0.bindTooltip(
+                `<div>
+                     Cali → Brasil: 2 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d0d0386b29cd9f3bf4917abd56aa7048 = L.circleMarker(
+                [-14.235004, -51.92528],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_9857fa64e1badae3e612b9d59220bdb8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9b54a6735b6bef80a7d6c0c7e62803f3 = $(`<div id="html_9b54a6735b6bef80a7d6c0c7e62803f3" style="width: 100.0%; height: 100.0%;">Brasil: 2 n viajes</div>`)[0];
+                popup_9857fa64e1badae3e612b9d59220bdb8.setContent(html_9b54a6735b6bef80a7d6c0c7e62803f3);
+            
+        
+
+        circle_marker_d0d0386b29cd9f3bf4917abd56aa7048.bindPopup(popup_9857fa64e1badae3e612b9d59220bdb8)
+        ;
+
+        
+    
+    
+            circle_marker_d0d0386b29cd9f3bf4917abd56aa7048.bindTooltip(
+                `<div>
+                     Brasil
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f9e4e3cf5c4c928dd1b533e8c498b9d0 = L.marker(
+                [-14.235004, -51.92528],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_7c91afafa117d24f36d4988a5dfffab4 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eBrasil\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_f9e4e3cf5c4c928dd1b533e8c498b9d0.setIcon(div_icon_7c91afafa117d24f36d4988a5dfffab4);
+            
+    
+            var poly_line_7bd26f4d65361d865482f1f513245e18 = L.polyline(
+                [[3.4516, -76.532], [41.87194, 12.56738]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 2.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_7bd26f4d65361d865482f1f513245e18.bindTooltip(
+                `<div>
+                     Cali → Italia: 1 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d1e19af3c4267ca38dc5b472d3232775 = L.circleMarker(
+                [41.87194, 12.56738],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_e2ad969bc6c16d2420fe6e42c7d6aa64 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b1768e657c2653fb26f1230d67ddfcd5 = $(`<div id="html_b1768e657c2653fb26f1230d67ddfcd5" style="width: 100.0%; height: 100.0%;">Italia: 1 n viajes</div>`)[0];
+                popup_e2ad969bc6c16d2420fe6e42c7d6aa64.setContent(html_b1768e657c2653fb26f1230d67ddfcd5);
+            
+        
+
+        circle_marker_d1e19af3c4267ca38dc5b472d3232775.bindPopup(popup_e2ad969bc6c16d2420fe6e42c7d6aa64)
+        ;
+
+        
+    
+    
+            circle_marker_d1e19af3c4267ca38dc5b472d3232775.bindTooltip(
+                `<div>
+                     Italia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9ff1984ac4a9d74f756476efd8a7844d = L.marker(
+                [41.87194, 12.56738],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_e43b1a6c920db63c4981704453426ef3 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eItalia\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_9ff1984ac4a9d74f756476efd8a7844d.setIcon(div_icon_e43b1a6c920db63c4981704453426ef3);
+            
+    
+            var poly_line_b98bce2c4adedfd985ab179245c1a0d3 = L.polyline(
+                [[3.4516, -76.532], [23.6345014, -102.552784]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 2.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_b98bce2c4adedfd985ab179245c1a0d3.bindTooltip(
+                `<div>
+                     Cali → México: 1 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d0f826637fa6ad19e1f5ba588bee50fd = L.circleMarker(
+                [23.6345014, -102.552784],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_61b56c8c8d191a57673de7708ce61c45 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3a7fbe4d16ea869cc64d3607066a40ee = $(`<div id="html_3a7fbe4d16ea869cc64d3607066a40ee" style="width: 100.0%; height: 100.0%;">México: 1 n viajes</div>`)[0];
+                popup_61b56c8c8d191a57673de7708ce61c45.setContent(html_3a7fbe4d16ea869cc64d3607066a40ee);
+            
+        
+
+        circle_marker_d0f826637fa6ad19e1f5ba588bee50fd.bindPopup(popup_61b56c8c8d191a57673de7708ce61c45)
+        ;
+
+        
+    
+    
+            circle_marker_d0f826637fa6ad19e1f5ba588bee50fd.bindTooltip(
+                `<div>
+                     México
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2ca18099a324742c997ce69c6ee47bb9 = L.marker(
+                [23.6345014, -102.552784],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_bcc7bad292220812abd234fb2bb35642 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eM\u00e9xico\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_2ca18099a324742c997ce69c6ee47bb9.setIcon(div_icon_bcc7bad292220812abd234fb2bb35642);
+            
+    
+            var poly_line_57f6f02896d351f3d3a9f3611e747e8c = L.polyline(
+                [[3.4516, -76.532], [38.794595, -106.534838]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 2.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_57f6f02896d351f3d3a9f3611e747e8c.bindTooltip(
+                `<div>
+                     Cali → Estados Unidos: 1 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d2623e8c944ff4c5c4e97701ef86a9c6 = L.circleMarker(
+                [38.794595, -106.534838],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_170b3f344425efc6321594d37ebd77ab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d974f0c0b777bbd47e84f01c2df811b1 = $(`<div id="html_d974f0c0b777bbd47e84f01c2df811b1" style="width: 100.0%; height: 100.0%;">Estados Unidos: 1 n viajes</div>`)[0];
+                popup_170b3f344425efc6321594d37ebd77ab.setContent(html_d974f0c0b777bbd47e84f01c2df811b1);
+            
+        
+
+        circle_marker_d2623e8c944ff4c5c4e97701ef86a9c6.bindPopup(popup_170b3f344425efc6321594d37ebd77ab)
+        ;
+
+        
+    
+    
+            circle_marker_d2623e8c944ff4c5c4e97701ef86a9c6.bindTooltip(
+                `<div>
+                     Estados Unidos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2f07e936f1433c7f1dc88219eb846da0 = L.marker(
+                [38.794595, -106.534838],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_8f8605e5884ec4c17eb68c39b0db07a4 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eEstados Unidos\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_2f07e936f1433c7f1dc88219eb846da0.setIcon(div_icon_8f8605e5884ec4c17eb68c39b0db07a4);
+            
+    
+            var poly_line_a7cf3e8a6629a4056abd3f57d149e3e0 = L.polyline(
+                [[3.4516, -76.532], [-38.416097, -63.616672]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 2.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_a7cf3e8a6629a4056abd3f57d149e3e0.bindTooltip(
+                `<div>
+                     Cali → Argentina: 1 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05dfc8de32c3446502e92a638668449b = L.circleMarker(
+                [-38.416097, -63.616672],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_c9dc47f0929800f58d92ada14bc0f78b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ef434b981ffc170af6e3f87e7472793 = $(`<div id="html_7ef434b981ffc170af6e3f87e7472793" style="width: 100.0%; height: 100.0%;">Argentina: 1 n viajes</div>`)[0];
+                popup_c9dc47f0929800f58d92ada14bc0f78b.setContent(html_7ef434b981ffc170af6e3f87e7472793);
+            
+        
+
+        circle_marker_05dfc8de32c3446502e92a638668449b.bindPopup(popup_c9dc47f0929800f58d92ada14bc0f78b)
+        ;
+
+        
+    
+    
+            circle_marker_05dfc8de32c3446502e92a638668449b.bindTooltip(
+                `<div>
+                     Argentina
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f04f38ce259b0e20c691ab1703677086 = L.marker(
+                [-38.416097, -63.616672],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_4f157c4cbe50654802f65af96d5f312d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eArgentina\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_f04f38ce259b0e20c691ab1703677086.setIcon(div_icon_4f157c4cbe50654802f65af96d5f312d);
+            
+    
+            var poly_line_332a9cf67bf354d200622a14877939ca = L.polyline(
+                [[3.4516, -76.532], [8.537981, -80.782127]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 2.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_332a9cf67bf354d200622a14877939ca.bindTooltip(
+                `<div>
+                     Cali → Panamá: 1 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_097782f28a0fd926e65bfc5b7b33373b = L.circleMarker(
+                [8.537981, -80.782127],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_681b88d02535c58f9dce1eb38c84a4f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16416d298ba75a099f9cefd75f672ca0 = $(`<div id="html_16416d298ba75a099f9cefd75f672ca0" style="width: 100.0%; height: 100.0%;">Panamá: 1 n viajes</div>`)[0];
+                popup_681b88d02535c58f9dce1eb38c84a4f5.setContent(html_16416d298ba75a099f9cefd75f672ca0);
+            
+        
+
+        circle_marker_097782f28a0fd926e65bfc5b7b33373b.bindPopup(popup_681b88d02535c58f9dce1eb38c84a4f5)
+        ;
+
+        
+    
+    
+            circle_marker_097782f28a0fd926e65bfc5b7b33373b.bindTooltip(
+                `<div>
+                     Panamá
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f26deedcd139d256110e69a33b48eec3 = L.marker(
+                [8.537981, -80.782127],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_9dbc77dd937991f466e5a5476bd4ba92 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003ePanam\u00e1\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_f26deedcd139d256110e69a33b48eec3.setIcon(div_icon_9dbc77dd937991f466e5a5476bd4ba92);
+            
+    
+            var poly_line_f0122388df1114c80724191f56d56c21 = L.polyline(
+                [[3.4516, -76.532], [31.046051, 34.851612]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 2.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_f0122388df1114c80724191f56d56c21.bindTooltip(
+                `<div>
+                     Cali → Israel: 1 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d72073b4bfc0ad64f41bad1c1605464f = L.circleMarker(
+                [31.046051, 34.851612],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_2d37570e07d4feb78a91347bc7968c95 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_757b9901cc97fa0cd4857f3b84163c07 = $(`<div id="html_757b9901cc97fa0cd4857f3b84163c07" style="width: 100.0%; height: 100.0%;">Israel: 1 n viajes</div>`)[0];
+                popup_2d37570e07d4feb78a91347bc7968c95.setContent(html_757b9901cc97fa0cd4857f3b84163c07);
+            
+        
+
+        circle_marker_d72073b4bfc0ad64f41bad1c1605464f.bindPopup(popup_2d37570e07d4feb78a91347bc7968c95)
+        ;
+
+        
+    
+    
+            circle_marker_d72073b4bfc0ad64f41bad1c1605464f.bindTooltip(
+                `<div>
+                     Israel
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d74943ff4d82889c06ba39b736de9d87 = L.marker(
+                [31.046051, 34.851612],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_da1be3863dc3fa4813473e0b85ef7124 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eIsrael\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_d74943ff4d82889c06ba39b736de9d87.setIcon(div_icon_da1be3863dc3fa4813473e0b85ef7124);
+            
+    
+            var poly_line_6e4b0ece5b9d4a6b7b2c20a546635789 = L.polyline(
+                [[3.4516, -76.532], [35.86166, 104.195397]],
+                {"bubblingMouseEvents": true, "color": "#e30052", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#e30052", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.75, "smoothFactor": 1.0, "stroke": true, "weight": 2.0}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            poly_line_6e4b0ece5b9d4a6b7b2c20a546635789.bindTooltip(
+                `<div>
+                     Cali → China: 1 n viajes
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d322deddc01d67e2d61551aebfec07e = L.circleMarker(
+                [35.86166, 104.195397],
+                {"bubblingMouseEvents": true, "color": "##e30052", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e30052", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7, "stroke": true, "weight": 3}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+        var popup_a95641cca2ee523520897036813324ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ba5c91c2ae03bfb6fec06959728ecc27 = $(`<div id="html_ba5c91c2ae03bfb6fec06959728ecc27" style="width: 100.0%; height: 100.0%;">China: 1 n viajes</div>`)[0];
+                popup_a95641cca2ee523520897036813324ff.setContent(html_ba5c91c2ae03bfb6fec06959728ecc27);
+            
+        
+
+        circle_marker_6d322deddc01d67e2d61551aebfec07e.bindPopup(popup_a95641cca2ee523520897036813324ff)
+        ;
+
+        
+    
+    
+            circle_marker_6d322deddc01d67e2d61551aebfec07e.bindTooltip(
+                `<div>
+                     China
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7401e2edbadb22c95b12fe53215d7239 = L.marker(
+                [35.86166, 104.195397],
+                {
+}
+            ).addTo(map_eca79946a55d10f4e8d34abd5343355e);
+        
+    
+            var div_icon_cca663f99d9f757e474bb0ba7e23c6ee = L.divIcon({
+  "html": "\u003cdiv style=\"font-size: 12pt; font-weight: bold; color: #6b6e6b; white-space: nowrap; text-align: left;\"\u003eChina\u003c/div\u003e",
+  "iconSize": [150, 36],
+  "iconAnchor": [-5, 18],
+  "className": "empty",
+});
+        
+    
+                marker_7401e2edbadb22c95b12fe53215d7239.setIcon(div_icon_cca663f99d9f757e474bb0ba7e23c6ee);
+            
+</script>
+</html>
